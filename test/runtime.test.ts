@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { createI18n, formatMessage, pluralKey } from "../src/index";
+import { createI18n, formatMessage, matchLocale, pluralKey, resolveLocale } from "../src/index";
 
 test("fills placeholders and leaves unknown ones untouched", () => {
   expect(formatMessage("进行了 {n} 次调用", { n: 3 })).toBe("进行了 3 次调用");
@@ -22,6 +22,19 @@ test("uses the requested locale and falls back to the source locale", () => {
 test("throws on missing keys in strict mode", () => {
   const i18n = createI18n({ locale: "en", messages: { en: {} }, strict: true });
   expect(() => i18n.t("common.missing")).toThrow('Missing i18n key "common.missing"');
+});
+
+test("matches supported locales from BCP-47 and OS locale tags", () => {
+  expect(matchLocale("zh")).toBe("zh-Hans");
+  expect(matchLocale("zh-CN")).toBe("zh-Hans");
+  expect(matchLocale("zh_Hans_CN")).toBe("zh-Hans");
+  expect(matchLocale("en-US")).toBe("en");
+  expect(matchLocale("fr-FR")).toBe("en");
+  expect(matchLocale("")).toBeUndefined();
+  expect(resolveLocale("system", "zh-TW")).toBe("zh-Hans");
+  expect(resolveLocale("system", undefined)).toBe("zh-Hans");
+  expect(resolveLocale("system", undefined, "en")).toBe("en");
+  expect(resolveLocale("en", "zh-CN")).toBe("en");
 });
 
 test("selects plural category keys and passes count as a parameter", () => {

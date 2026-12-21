@@ -1,5 +1,28 @@
 export type Locale = string;
+export type CatalogLocale = "zh-Hans" | "en";
+export const CATALOG_LOCALES = ["zh-Hans", "en"] as const satisfies readonly CatalogLocale[];
 export type Messages = Readonly<Record<string, string>>;
+
+export function isCatalogLocale(value: string): value is CatalogLocale {
+  return (CATALOG_LOCALES as readonly string[]).includes(value);
+}
+
+/** Resolve a BCP-47/OS locale tag to a supported catalog locale. */
+export function matchLocale(tag: string | null | undefined): CatalogLocale | undefined {
+  if (!tag) return undefined;
+  const normalized = tag.trim();
+  if (!normalized) return undefined;
+  return /^zh(?:[-_.]|$)/i.test(normalized) ? "zh-Hans" : "en";
+}
+
+/** Resolve an explicit user preference or the system tag with a product fallback. */
+export function resolveLocale(
+  preference: "system" | CatalogLocale,
+  systemLocale?: string | null,
+  fallback: CatalogLocale = "zh-Hans",
+): CatalogLocale {
+  return preference === "system" ? (matchLocale(systemLocale) ?? fallback) : preference;
+}
 
 export interface CreateI18nOptions {
   locale: Locale;

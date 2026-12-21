@@ -24,7 +24,7 @@ Cicori 用户界面文案基座。统一管理四个产品的用户可见文本�
 4. **法律文本归本仓库管理。** Chorus 国际版用户前端的法律文本放在 `legal/`，以简体中文版为基准，每个文档必须有对应英文版。法律文本受 `CODEOWNERS` 保护，所有者审批后才合并；社区可以提翻译或措辞 PR，但不能绕过审批改变法律含义。
 5. **Chorus 大陆前端保持硬编码简体中文。** 不把大陆前端接入本仓库，不为它增加 `locale`/catalog 分支；i18n 仓库中的简体中文是国际版及其他产品的基准源，大陆前端可以在源码中引用同一文案内容，但不建立运行时依赖。
 6. **值只能是字符串。** locale JSON 禁止函数、禁止 HTML、禁止可执行内容。占位符使用 `{name}`；复数使用 `Intl.PluralRules` 选择 `key.one` / `key.other` 等键；数字、日期、货币由产品用 `Intl` 格式化后作为参数传入。
-7. **运行时只做查表与格式化。** `@cicori/i18n` 零依赖、无 DOM/React 依赖，可在 Bun/Node/浏览器和 Coda TUI 使用；不持有全局可变 locale，Chorus 预渲染/SSR 每次请求创建独立实例。语言偏好存储、React hook、URL 前缀、路由与语言切换器由各产品适配层负责。
+7. **运行时只做查表与格式化。** `@cicorios/i18n` 零依赖、无 DOM/React 依赖，可在 Bun/Node/浏览器和 Coda TUI 使用；不持有全局可变 locale，Chorus 预渲染/SSR 每次请求创建独立实例。语言偏好存储、React hook、URL 前缀、路由与语言切换器由各产品适配层负责。
 8. **构建期打包，不运行时拉取。** 产品通过 npm 包按 locale/namespace 子路径导入，只打包自己需要的词条；桌面与 TUI 必须离线可用。不通过 CDN、HTTP API 或远程配置下发文案。
 9. **稳定错误码。** 服务端与 Rust 核心返回稳定 `error.code` 和安全参数，由前端映射到词条；未知错误显示本地化通用提示，不把服务端原始异常当作界面文案，不在协议里传本地化字符串。
 10. **文案渲染为纯文本。** 默认按文本节点渲染，不做 HTML 插值；富文本使用结构化片段或允许列表，禁止直接注入 HTML。
@@ -60,7 +60,7 @@ scripts/
 
 ## 运行时与消费方式
 
-- 包名 `@cicori/i18n`，导出运行时与 `messages` 子路径；后续按需提供按 namespace/locale 的 catalog 子路径导出和生成的键/参数类型。
+- 包名 `@cicorios/i18n`，导出运行时与 `messages` 子路径；后续按需提供按 namespace/locale 的 catalog 子路径导出和生成的键/参数类型。
 - `createI18n({ locale, messages, fallback, strict, onMissing })` 创建实例；`t(key, params)` 查表并填充占位符；`tp(key, count, params)` 选择复数键。
 - 回退顺序：请求语言 → 回退语言（默认 `en`，缺英文时回退 `zh-Hans` 源文本）→ 缺失处理。开发/测试开启 `strict`，缺键直接抛错；生产不向用户显示原始 key。
 - 各产品适配层负责：
