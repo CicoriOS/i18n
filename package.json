@@ -1,0 +1,20 @@
+{
+  "name": "@cicori/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./messages/*": "./messages/*"
+  },
+  "scripts": {
+    "validate": "bun scripts/validate.ts",
+    "test": "bun test",
+    "check": "bun run validate && bun test"
+  },
+  "devDependencies": {
+    "bun-types": "1.4.4",
+    "typescript": "^5.8.3"
+  }
+}

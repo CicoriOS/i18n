@@ -1,0 +1,26 @@
+# NOTICE
+
+Copyright (c) 2026 Cicori. All rights reserved.
+
+This repository is source-available under the terms in `LICENSE`. It is not
+open source. Viewing, cloning, local building, running tests, security review,
+personal evaluation, and preparing pull requests are permitted as described in
+`LICENSE`; commercial use, production or SaaS use, redistribution, competing
+products, and AI/ML training are prohibited.
+
+Contributions are governed by `CLA.md`. Submitting a pull request constitutes
+acceptance of `CLA.md`.
+
+## Brand names
+
+`Cicori`, `Cicori Coda`, `Cicori Canvas`, `Cicori Stage`, `Cicori Chorus`,
+`开元立方`, `画卷`, and related names and logos are trademarks or brand
+features of Cicori. No trademark or brand license is granted. Brand names are
+hardcoded in product code and must not be translated, localized, or replaced.
+
+## Third-party components
+
+This repository currently contains no third-party source code. If third-party
+components are added in the future, their original copyright notices and
+license terms must be preserved and listed in this file. Development-only
+dependencies remain subject to their own licenses.

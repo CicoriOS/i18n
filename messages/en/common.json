@@ -1,0 +1,11 @@
+{
+  "common.action.cancel": "Cancel",
+  "common.action.confirm": "Confirm",
+  "common.action.close": "Close",
+  "common.action.retry": "Retry",
+  "common.action.copy": "Copy",
+  "common.action.copied": "Copied",
+  "common.action.copyFailed": "Could not copy. Select the text manually.",
+  "common.state.loading": "Loading…",
+  "common.error.requestFailed": "The action did not complete. Please try again."
+}

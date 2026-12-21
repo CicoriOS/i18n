@@ -1,0 +1,85 @@
+CICORI SOURCE-AVAILABLE LICENSE
+Copyright (c) 2026 Cicori. All rights reserved.
+
+This repository and its contents (the "Software") are source-available, not
+open source. The Software is licensed, not sold. By accessing, cloning,
+building, running, or using the Software, you agree to the terms below.
+
+1. LIMITED LICENSE
+
+Subject to these terms, Cicori grants you a non-exclusive, non-transferable,
+non-sublicensable, revocable, royalty-free license to:
+
+  (a) view and clone the Software;
+  (b) build and run the Software locally; and
+  (c) run tests included with the Software,
+
+solely for the following purposes:
+
+  (i) personal evaluation;
+  (ii) security review and vulnerability research; and
+  (iii) preparing and submitting pull requests to this repository.
+
+No other rights are granted, whether by implication, estoppel, or otherwise.
+
+2. RESTRICTIONS
+
+Except as expressly permitted in Section 1, you may not, and may not allow
+any third party to:
+
+  (a) use the Software for any commercial purpose;
+  (b) deploy, operate, or use the Software in production, as a service, or in
+      any SaaS, hosted, or managed offering;
+  (c) distribute, sublicense, sell, rent, lease, publish, or otherwise make
+      the Software or any derivative work available to any third party;
+  (d) use the Software to develop, train, or improve a competing product or
+      service;
+  (e) use the Software, its source code, or its text data for training,
+      fine-tuning, or developing any artificial intelligence or machine
+      learning model;
+  (f) remove, alter, obscure, or circumvent any copyright notice, license
+      notice, attribution, or proprietary notice in the Software; or
+  (g) bypass any technical restriction in the Software.
+
+3. BRAND AND TRADEMARKS
+
+No license or right is granted to use any Cicori name, logo, trademark, or
+other brand feature, except as strictly necessary to identify the origin of
+the Software in a factual reference. All brand names remain hardcoded and
+must not be translated, modified, or replaced.
+
+4. CONTRIBUTIONS
+
+Pull requests are accepted only under the terms of CLA.md. Submitting a pull
+request constitutes acceptance of CLA.md. If you do not agree to CLA.md, do
+not submit a pull request. Cicori is not obligated to merge or use any
+contribution.
+
+5. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. CICORI DOES
+NOT WARRANT THAT THE SOFTWARE IS ERROR-FREE, SECURE, OR FIT FOR ANY PURPOSE.
+
+6. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, CICORI AND ITS
+CONTRIBUTORS SHALL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS, DATA,
+GOODWILL, OR OTHER INTANGIBLE LOSSES, ARISING OUT OF OR RELATING TO THE
+SOFTWARE OR THESE TERMS, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+7. TERMINATION
+
+This license terminates automatically if you breach any of its terms. Upon
+termination, you must stop using the Software and destroy all copies in your
+possession or control. Sections 2, 3, 4, 5, 6, and 8 survive termination.
+
+8. MISCELLANEOUS
+
+If any provision of these terms is held unenforceable, the remaining
+provisions remain in full force and effect. Failure to enforce any provision
+is not a waiver. These terms constitute the entire agreement between you and
+Cicori regarding the Software and supersede any prior or contemporaneous
+understandings on that subject.
