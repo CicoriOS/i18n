@@ -4221,5 +4221,14 @@
   "coda.ui.view.discardNotes": "Discard notes and close",
   "coda.welcome.nextLaunch": "next launch",
   "coda.welcome.updateFailed": "update failed",
-  "coda.welcome.updating": "updating…"
+  "coda.welcome.updating": "updating…",
+  "coda.usage.chorus.balance": "Current Balance",
+  "coda.usage.chorus.total": "Total Usage",
+  "coda.usage.chorus.requests": "API Requests",
+  "coda.usage.chorus.owner": "Account {name}",
+  "coda.usage.chorus.instant": "{model} {percent}% left",
+  "coda.usage.chorus.suspended": "suspended",
+  "coda.usage.chorus.paused": "service paused",
+  "coda.usage.chorus.unavailable": "currently unavailable",
+  "coda.usage.chorus.recharge": "recharge required"
 }
