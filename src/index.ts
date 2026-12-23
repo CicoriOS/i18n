@@ -1,6 +1,6 @@
 export type Locale = string;
-export type CatalogLocale = "zh-Hans" | "en";
-export const CATALOG_LOCALES = ["zh-Hans", "en"] as const satisfies readonly CatalogLocale[];
+export const CATALOG_LOCALES = ["zh-Hans","en","yue-Hant","zh-Hant","ru","uk","uz-Latn","kk-Cyrl","tr"] as const;
+export type CatalogLocale = typeof CATALOG_LOCALES[number];
 export type Messages = Readonly<Record<string, string>>;
 
 export function isCatalogLocale(value: string): value is CatalogLocale {
@@ -10,9 +10,20 @@ export function isCatalogLocale(value: string): value is CatalogLocale {
 /** Resolve a BCP-47/OS locale tag to a supported catalog locale. */
 export function matchLocale(tag: string | null | undefined): CatalogLocale | undefined {
   if (!tag) return undefined;
-  const normalized = tag.trim();
-  if (!normalized) return undefined;
-  return /^zh(?:[-_.]|$)/i.test(normalized) ? "zh-Hans" : "en";
+  const normalized = tag.trim().split(/[.@]/)[0]!.replaceAll("_", "-").toLowerCase();
+  if (!normalized || normalized === "c" || normalized === "posix") return undefined;
+  const [language, script, region] = normalized.split("-");
+  switch (language) {
+    case "yue": return "yue-Hant";
+    case "zh":
+      if (script === "hans") return "zh-Hans";
+      if (script === "yue") return "yue-Hant";
+      return script === "hant" || ["tw", "hk", "mo"].includes(region ?? script ?? "") ? "zh-Hant" : "zh-Hans";
+    case "uz": return "uz-Latn";
+    case "kk": return "kk-Cyrl";
+    case "ru": case "uk": case "tr": return language;
+    default: return "en";
+  }
 }
 
 /** Resolve an explicit user preference or the system tag with a product fallback. */
@@ -64,7 +75,8 @@ export function createI18n(options: CreateI18nOptions): I18n {
   const lookup = (key: string): string | undefined => {
     const current = messages[locale]?.[key];
     if (current !== undefined) return current;
-    const source = messages[fallback]?.[key];
+    if (locale === "yue-Hant" && messages["zh-Hant"]?.[key] !== undefined) return messages["zh-Hant"]![key];
+    const source = messages[locale === "zh-Hant" || locale === "yue-Hant" ? "zh-Hans" : fallback]?.[key] ?? messages["zh-Hans"]?.[key];
     if (source !== undefined) return source;
     return undefined;
   };

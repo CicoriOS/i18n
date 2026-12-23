@@ -1,0 +1,11 @@
+{
+  "common.action.cancel": "Бас тарту",
+  "common.action.confirm": "Растау",
+  "common.action.close": "Жабу",
+  "common.action.retry": "Қайталау",
+  "common.action.copy": "Көшіру",
+  "common.action.copied": "Көшірілді",
+  "common.action.copyFailed": "Көшіру мүмкін болмады. Мәтінді қолмен таңдаңыз.",
+  "common.state.loading": "Жүктелуде…",
+  "common.error.requestFailed": "Әрекет аяқталмады. Қайталап көріңіз."
+}

@@ -2,7 +2,7 @@
   "coda.language.label": "Interface language",
   "coda.language.description": "Choose the interface language without changing conversation content.",
   "coda.language.system": "System default",
-  "coda.language.current": "Interface language: {locale}. Usage: /language system | zh-Hans | en",
+  "coda.language.current": "Interface language: {locale}. Usage: /language {options}",
   "coda.language.changed": "Interface language changed to English.",
   "coda.auth.login": "Sign in to {brand}",
   "coda.auth.logout": "Sign out of {brand}",

@@ -1,0 +1,11 @@
+{
+  "common.action.cancel": "Bekor qilish",
+  "common.action.confirm": "Tasdiqlash",
+  "common.action.close": "Yopish",
+  "common.action.retry": "Qayta urinish",
+  "common.action.copy": "Nusxalash",
+  "common.action.copied": "Nusxalandi",
+  "common.action.copyFailed": "Nusxalab boʻlmadi. Matnni qoʻlda tanlang.",
+  "common.state.loading": "Yuklanmoqda…",
+  "common.error.requestFailed": "Amal yakunlanmadi. Qayta urinib koʻring."
+}

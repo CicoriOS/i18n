@@ -1,9 +1,10 @@
+import { CATALOG_LOCALES } from "../src/index";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
 const SOURCE = "zh-Hans";
-const REQUIRED = ["en"];
+const REQUIRED = CATALOG_LOCALES.filter(locale => locale !== SOURCE);
 const NAMESPACES = ["common", "workbench", "coda", "canvas", "stage", "chorus"];
 const BRAND = /Cicori (?:Coda|Canvas|Stage|Chorus)|开元立方|画卷/;
 const PLACEHOLDER = /\{([a-zA-Z0-9_]+)\}/g;
@@ -78,7 +79,7 @@ async function listMarkdown(dir: string): Promise<string[]> {
 async function checkLegal(): Promise<void> {
   const sourceDir = join(ROOT, "legal", SOURCE);
   const sourceDocs = await listMarkdown(sourceDir);
-  for (const locale of REQUIRED) {
+  for (const locale of ["en"]) {
     const localeDir = join(ROOT, "legal", locale);
     const translatedDocs = await listMarkdown(localeDir);
     for (const doc of sourceDocs) {

@@ -1,0 +1,11 @@
+{
+  "common.action.cancel": "Отмена",
+  "common.action.confirm": "Подтвердить",
+  "common.action.close": "Закрыть",
+  "common.action.retry": "Повторить",
+  "common.action.copy": "Копировать",
+  "common.action.copied": "Скопировано",
+  "common.action.copyFailed": "Не удалось скопировать. Выделите текст вручную.",
+  "common.state.loading": "Загрузка…",
+  "common.error.requestFailed": "Не удалось завершить действие. Повторите попытку."
+}

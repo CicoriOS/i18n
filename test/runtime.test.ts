@@ -31,7 +31,12 @@ test("matches supported locales from BCP-47 and OS locale tags", () => {
   expect(matchLocale("en-US")).toBe("en");
   expect(matchLocale("fr-FR")).toBe("en");
   expect(matchLocale("")).toBeUndefined();
-  expect(resolveLocale("system", "zh-TW")).toBe("zh-Hans");
+  expect(resolveLocale("system", "zh-TW")).toBe("zh-Hant");
+  expect(matchLocale("yue_HK.UTF-8")).toBe("yue-Hant");
+  expect(matchLocale("zh-Hans-HK")).toBe("zh-Hans");
+  expect(matchLocale("uz_UZ")).toBe("uz-Latn");
+  expect(matchLocale("kk_KZ")).toBe("kk-Cyrl");
+  expect(resolveLocale("system", "C.UTF-8")).toBe("zh-Hans");
   expect(resolveLocale("system", undefined)).toBe("zh-Hans");
   expect(resolveLocale("system", undefined, "en")).toBe("en");
   expect(resolveLocale("en", "zh-CN")).toBe("en");

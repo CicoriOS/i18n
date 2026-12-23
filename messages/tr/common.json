@@ -1,0 +1,11 @@
+{
+  "common.action.cancel": "İptal",
+  "common.action.confirm": "Onayla",
+  "common.action.close": "Kapat",
+  "common.action.retry": "Yeniden dene",
+  "common.action.copy": "Kopyala",
+  "common.action.copied": "Kopyalandı",
+  "common.action.copyFailed": "Kopyalanamadı. Metni elle seçin.",
+  "common.state.loading": "Yükleniyor…",
+  "common.error.requestFailed": "İşlem tamamlanamadı. Lütfen yeniden deneyin."
+}

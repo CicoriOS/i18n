@@ -1,0 +1,11 @@
+{
+  "common.action.cancel": "取消",
+  "common.action.confirm": "確認",
+  "common.action.close": "關閉",
+  "common.action.retry": "重試",
+  "common.action.copy": "複製",
+  "common.action.copied": "已複製",
+  "common.action.copyFailed": "無法複製。請手動選取文字。",
+  "common.state.loading": "載入中…",
+  "common.error.requestFailed": "操作未能完成。請再試一次。"
+}

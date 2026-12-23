@@ -1,0 +1,11 @@
+{
+  "common.action.cancel": "Скасувати",
+  "common.action.confirm": "Підтвердити",
+  "common.action.close": "Закрити",
+  "common.action.retry": "Повторити",
+  "common.action.copy": "Копіювати",
+  "common.action.copied": "Скопійовано",
+  "common.action.copyFailed": "Не вдалося скопіювати. Виділіть текст вручну.",
+  "common.state.loading": "Завантаження…",
+  "common.error.requestFailed": "Не вдалося завершити дію. Спробуйте ще раз."
+}
