@@ -786,5 +786,15 @@
   "coda.frame.rate": "Generation rate",
   "coda.frame.changeEffort": "to change thinking effort",
   "coda.frame.oneAgent": "to see one running agent",
-  "coda.frame.agents": "to see {count} running agents"
+  "coda.frame.agents": "to see {count} running agents",
+  "coda.frame.skill": "1 skill",
+  "coda.frame.skills": "{count} skills",
+  "coda.frame.closing": "Closing session…",
+  "coda.frame.flushing": "Still closing… (flushing memory backend / network)",
+  "coda.frame.optimizing": "Optimizing skills",
+  "coda.frame.failed": "failed: {reason}",
+  "coda.frame.unknown": "unknown error",
+  "coda.frame.ready": "ready",
+  "coda.frame.failures": "{count} failed",
+  "coda.frame.cancel": "{label} ({key} to cancel)"
 }

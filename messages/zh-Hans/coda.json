@@ -786,5 +786,15 @@
   "coda.frame.rate": "生成速度",
   "coda.frame.changeEffort": "切换思考强度",
   "coda.frame.oneAgent": "查看正在运行的助手",
-  "coda.frame.agents": "查看 {count} 个运行中的助手"
+  "coda.frame.agents": "查看 {count} 个运行中的助手",
+  "coda.frame.skill": "1 项技能",
+  "coda.frame.skills": "{count} 项技能",
+  "coda.frame.closing": "正在关闭会话…",
+  "coda.frame.flushing": "仍在关闭会话…（正在写入记忆并等待网络请求完成）",
+  "coda.frame.optimizing": "优化技能",
+  "coda.frame.failed": "失败：{reason}",
+  "coda.frame.unknown": "未知错误",
+  "coda.frame.ready": "已就绪",
+  "coda.frame.failures": "{count} 项失败",
+  "coda.frame.cancel": "{label}（按 {key} 取消）"
 }
