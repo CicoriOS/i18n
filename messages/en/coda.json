@@ -4218,5 +4218,8 @@
   "coda.ui.view.runningJobs": "Running jobs: {count}",
   "coda.ui.view.continueReview": "Continue with LLM review",
   "coda.ui.view.pasteNotes": "Paste annotations into prompt",
-  "coda.ui.view.discardNotes": "Discard notes and close"
+  "coda.ui.view.discardNotes": "Discard notes and close",
+  "coda.welcome.nextLaunch": "next launch",
+  "coda.welcome.updateFailed": "update failed",
+  "coda.welcome.updating": "updating…"
 }

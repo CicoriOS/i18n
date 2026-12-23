@@ -4218,5 +4218,8 @@
   "coda.ui.view.runningJobs": "运行中的任务：{count}",
   "coda.ui.view.continueReview": "继续用模型审阅",
   "coda.ui.view.pasteNotes": "将批注粘贴到输入框",
-  "coda.ui.view.discardNotes": "放弃批注并关闭"
+  "coda.ui.view.discardNotes": "放弃批注并关闭",
+  "coda.welcome.nextLaunch": "下次启动生效",
+  "coda.welcome.updateFailed": "更新失败",
+  "coda.welcome.updating": "正在更新…"
 }
