@@ -23,7 +23,7 @@ Cicori 用户界面文案基座。统一管理四个产品的用户可见文本�
 3. **品牌名硬编码，不本地化。** `Cicori Coda`、`Cicori Canvas`、`Cicori Stage`、`Cicori Chorus` 等品牌名由产品代码固定，不按 locale 或账号归属解析，不放进 locale JSON，不作为可翻译内容。国际版永远使用固定英文品牌名；大陆前端硬编码简体中文品牌名（如「画卷」「开元立方」）。词条需要品牌名时由代码拼接固定常量或通过不可翻译的固定参数注入，不得让词条翻译改写品牌。
 4. **法律文本归本仓库管理。** Chorus 国际版用户前端的法律文本放在 `legal/`，以简体中文版为基准，每个文档必须有对应英文版。法律文本受 `CODEOWNERS` 保护，所有者审批后才合并；社区可以提翻译或措辞 PR，但不能绕过审批改变法律含义。
 5. **Chorus 大陆前端保持硬编码简体中文。** 不把大陆前端接入本仓库，不为它增加 `locale`/catalog 分支；i18n 仓库中的简体中文是国际版及其他产品的基准源，大陆前端可以在源码中引用同一文案内容，但不建立运行时依赖。
-6. **值只能是字符串。** locale JSON 禁止函数、禁止 HTML、禁止可执行内容。占位符使用 `{name}`；复数使用 `Intl.PluralRules` 选择 `key.one` / `key.other` 等键；数字、日期、货币由产品用 `Intl` 格式化后作为参数传入。
+6. **值只能是字符串。** locale JSON 禁止函数、禁止 HTML、禁止可执行内容。占位符使用 `{name}`；复数使用 `Intl.PluralRules` 选择 `key.one` / `key.few` / `key.many` / `key.other` 等键；基础 `key` 保留给未提供变体的 locale，提供变体的 locale 必须补齐自己的全部复数类别。数字、日期、货币由产品用 `Intl` 格式化后作为参数传入。
 7. **运行时只做查表与格式化。** `@cicorios/i18n` 零依赖、无 DOM/React 依赖，可在 Bun/Node/浏览器和 Coda TUI 使用；不持有全局可变 locale，Chorus 预渲染/SSR 每次请求创建独立实例。语言偏好存储、React hook、URL 前缀、路由与语言切换器由各产品适配层负责。
 8. **构建期打包，不运行时拉取。** 产品通过 npm 包按 locale/namespace 子路径导入，只打包自己需要的词条；桌面与 TUI 必须离线可用。不通过 CDN、HTTP API 或远程配置下发文案。
 9. **稳定错误码。** 服务端与 Rust 核心返回稳定 `error.code` 和安全参数，由前端映射到词条；未知错误显示本地化通用提示，不把服务端原始异常当作界面文案，不在协议里传本地化字符串。
@@ -55,9 +55,9 @@ Cicori 用户界面文案基座。统一管理四个产品的用户可见文本�
 
 ## 语言与地区
 
-- 六个 UI namespace 均提供 zh-Hans、zh-Hant、yue-Hant、en、ru、uk、uz-Latn、kk-Cyrl、tr。粤语使用自然克制的香港书面粤语，繁中使用台湾用语。所有语言保留 MCP、Skill、Hook。
+- 六个 UI namespace 均提供 zh-Hans、zh-Hant、yue-Hant、en、ru、uk、uz-Latn、kk-Cyrl、tr。粤语使用自然克制的香港书面粤语，繁中使用台湾用语，界面显示名固定为“繁体中文（粤）”。所有语言保留 MCP、Skill、Hook。
 - 大陆版锁定简体中文，隐藏切换入口；国际版保留用户偏好。跟随系统且系统未提供语言时默认简体中文。法律文本仍仅维护中英版本。
-- 后续 RTL 专项：维吾尔语（ug-Arab）与阿拉伯语（ar）一起接入，验证双向排版、字形连接、光标、选择、换行、宽度和代码混排。
+- 第一版 RTL 专项（ADR 0123 / ADR 0125）：`common`、`workbench`、`canvas`、`chorus` 同时提供阿拉伯语（`ar`），运行时就绪前须验证双向排版、字形连接、光标、选择、换行、宽度和代码混排。`coda`、`stage` 暂保持原九种 locale；后续纳入时补齐词条并加入校验脚本的 `RTL_NAMESPACES`。维吾尔语（`ug-Arab`）已按 ADR 0125 移除。
 
 ## 目录结构
 
@@ -91,7 +91,7 @@ scripts/
 ## 运行时与消费方式
 
 - 包名 `@cicorios/i18n`，导出运行时与 `messages` 子路径；后续按需提供按 namespace/locale 的 catalog 子路径导出和生成的键/参数类型。
-- `createI18n({ locale, messages, fallback, strict, onMissing })` 创建实例；`t(key, params)` 查表并填充占位符；`tp(key, count, params)` 选择复数键。
+- `createI18n({ locale, messages, fallback, strict, onMissing })` 创建实例；`t(key, params)` 查表并填充占位符，若 `params` 含数值 `count` 或 `n` 且存在复数变体则自动选择；`tp(key, count, params)` 显式按复数字典类别选择。
 - 回退顺序：请求语言 → 回退语言（默认 `en`，缺英文时回退 `zh-Hans` 源文本）→ 缺失处理。开发/测试开启 `strict`，缺键直接抛错；生产不向用户显示原始 key。
 - 各产品适配层负责：
   - Chorus：`mainlandSite` 硬编码中文，不加载本包；国际版按 URL 前缀/浏览器偏好选择 `zh-Hans`/`en`，预渲染用同一版 catalog。

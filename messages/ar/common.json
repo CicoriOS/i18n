@@ -1,0 +1,11 @@
+{
+  "common.action.cancel": "إلغاء",
+  "common.action.confirm": "تأكيد",
+  "common.action.close": "إغلاق",
+  "common.action.retry": "إعادة المحاولة",
+  "common.action.copy": "نسخ",
+  "common.action.copied": "تم النسخ",
+  "common.action.copyFailed": "تعذّر النسخ. حدد النص يدويًا.",
+  "common.state.loading": "جارٍ التحميل…",
+  "common.error.requestFailed": "لم يكتمل الإجراء. يرجى المحاولة مرة أخرى."
+}

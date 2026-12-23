@@ -1,13 +1,34 @@
-import { CATALOG_LOCALES } from "../src/index";
+import { CATALOG_LOCALES, RTL_LOCALES } from "../src/index";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
 const SOURCE = "zh-Hans";
-const REQUIRED = CATALOG_LOCALES.filter(locale => locale !== SOURCE);
 const NAMESPACES = ["common", "workbench", "coda", "canvas", "stage", "chorus"];
+/** RTL rollout: these namespaces ship ar; Coda and Stage stay on the base locale set for now. */
+const RTL_NAMESPACES: Record<string, true> = { common: true, workbench: true, canvas: true, chorus: true };
+const BASE_LOCALES = CATALOG_LOCALES.filter(locale => !(RTL_LOCALES as readonly string[]).includes(locale));
+const requiredLocales = (namespace: string) =>
+  (RTL_NAMESPACES[namespace] ? CATALOG_LOCALES : BASE_LOCALES).filter(locale => locale !== SOURCE);
 const BRAND = /Cicori (?:Coda|Canvas|Stage|Chorus)|开元立方|画卷/;
 const PLACEHOLDER = /\{([a-zA-Z0-9_]+)\}/g;
+const PLURAL_KEY = /^(.*)\.(zero|one|two|few|many|other)$/;
+const LOCALE_TAG: Record<string, string> = {
+  "zh-Hans": "zh",
+  "zh-Hant": "zh",
+  "yue-Hant": "yue",
+  "uz-Latn": "uz",
+  "kk-Cyrl": "kk",
+};
+const pluralCategories = new Map<string, readonly string[]>();
+function categoriesFor(locale: string): readonly string[] {
+  let categories = pluralCategories.get(locale);
+  if (!categories) {
+    categories = new Intl.PluralRules(LOCALE_TAG[locale] ?? locale).resolvedOptions().pluralCategories;
+    pluralCategories.set(locale, categories);
+  }
+  return categories;
+}
 
 const errors: string[] = [];
 
@@ -47,21 +68,48 @@ async function loadMessages(locale: string, namespace: string): Promise<Record<s
 async function checkNamespace(namespace: string): Promise<void> {
   const source = await loadMessages(SOURCE, namespace);
   const sourceKeys = Object.keys(source).sort();
-  for (const locale of REQUIRED) {
+  const sourceKeySet = new Set(sourceKeys);
+  const variantBase = (key: string): { base: string; category: string } | undefined => {
+    const match = PLURAL_KEY.exec(key);
+    if (!match || !sourceKeySet.has(match[1]!)) return undefined;
+    return { base: match[1]!, category: match[2]! };
+  };
+  const placeholders = (value: string) => [...value.matchAll(PLACEHOLDER)].map((m) => m[1]!).sort().join("\0");
+  for (const locale of requiredLocales(namespace)) {
     const translated = await loadMessages(locale, namespace);
     const translatedKeys = Object.keys(translated).sort();
     for (const key of sourceKeys) {
       if (!(key in translated)) errors.push(`missing ${locale} translation: ${namespace}#${key}`);
     }
+    const variantsByFamily = new Map<string, Map<string, string>>();
     for (const key of translatedKeys) {
-      if (!(key in source)) errors.push(`extra ${locale} key without ${SOURCE} source: ${namespace}#${key}`);
+      if (key in source) continue;
+      const variant = variantBase(key);
+      if (!variant) {
+        errors.push(`extra ${locale} key without ${SOURCE} source: ${namespace}#${key}`);
+        continue;
+      }
+      if (!categoriesFor(locale).includes(variant.category)) {
+        errors.push(`invalid plural category for ${locale}: ${namespace}#${key}`);
+        continue;
+      }
+      const sourceValue = source[variant.base]!;
+      if (placeholders(sourceValue) !== placeholders(translated[key]!)) {
+        errors.push(`placeholder mismatch: ${namespace}#${key} (${SOURCE}: ${placeholders(sourceValue) || "none"}; ${locale}: ${placeholders(translated[key]!) || "none"})`);
+      }
+      let categories = variantsByFamily.get(variant.base);
+      if (!categories) variantsByFamily.set(variant.base, categories = new Map());
+      categories.set(variant.category, key);
+    }
+    for (const [family, variants] of variantsByFamily) {
+      for (const category of categoriesFor(locale)) {
+        if (!variants.has(category)) errors.push(`missing ${locale} plural category "${category}": ${namespace}#${family}`);
+      }
     }
     for (const key of sourceKeys) {
       if (!(key in translated)) continue;
-      const a = [...source[key]!.matchAll(PLACEHOLDER)].map((m) => m[1]!).sort();
-      const b = [...translated[key]!.matchAll(PLACEHOLDER)].map((m) => m[1]!).sort();
-      if (a.join("\0") !== b.join("\0")) {
-        errors.push(`placeholder mismatch: ${namespace}#${key} (${SOURCE}: ${a.join(",") || "none"}; ${locale}: ${b.join(",") || "none"})`);
+      if (placeholders(source[key]!) !== placeholders(translated[key]!)) {
+        errors.push(`placeholder mismatch: ${namespace}#${key} (${SOURCE}: ${placeholders(source[key]!) || "none"}; ${locale}: ${placeholders(translated[key]!) || "none"})`);
       }
     }
   }
@@ -105,4 +153,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`✓ ${NAMESPACES.length} namespaces checked (${SOURCE} → ${REQUIRED.join(", ")}), legal documents paired.`);
+console.log(`✓ ${NAMESPACES.length} namespaces checked (${SOURCE} → base locales + RTL on ${Object.keys(RTL_NAMESPACES).join(", ")}), legal documents paired.`);

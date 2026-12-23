@@ -1,10 +1,22 @@
 export type Locale = string;
-export const CATALOG_LOCALES = ["zh-Hans","en","yue-Hant","zh-Hant","ru","uk","uz-Latn","kk-Cyrl","tr"] as const;
+export const CATALOG_LOCALES = ["zh-Hans","en","yue-Hant","zh-Hant","ru","uk","uz-Latn","kk-Cyrl","tr","ar"] as const;
 export type CatalogLocale = typeof CATALOG_LOCALES[number];
+/** Locales written right-to-left. The RTL rollout covers Arabic in Canvas, Conduit, and Chorus international web-user. */
+export const RTL_LOCALES = ["ar"] as const;
 export type Messages = Readonly<Record<string, string>>;
 
 export function isCatalogLocale(value: string): value is CatalogLocale {
   return (CATALOG_LOCALES as readonly string[]).includes(value);
+}
+
+/** True for supported RTL locales and RTL language tags (for example `ar-SA`). */
+export function isRtlLocale(locale: string): boolean {
+  const language = locale.trim().replaceAll("_", "-").split("-")[0]?.toLowerCase();
+  return language === "ar";
+}
+
+export function textDirection(locale: string): "rtl" | "ltr" {
+  return isRtlLocale(locale) ? "rtl" : "ltr";
 }
 
 /** Resolve a BCP-47/OS locale tag to a supported catalog locale. */
@@ -21,6 +33,7 @@ export function matchLocale(tag: string | null | undefined): CatalogLocale | und
       return script === "hant" || ["tw", "hk", "mo"].includes(region ?? script ?? "") ? "zh-Hant" : "zh-Hans";
     case "uz": return "uz-Latn";
     case "kk": return "kk-Cyrl";
+    case "ar": return "ar";
     case "ru": case "uk": case "tr": return language;
     default: return "en";
   }
@@ -81,7 +94,7 @@ export function createI18n(options: CreateI18nOptions): I18n {
     return undefined;
   };
 
-  const t = (key: string, params?: Record<string, string | number>): string => {
+  const translate = (key: string, params?: Record<string, string | number>): string => {
     const template = lookup(key);
     if (template === undefined) {
       onMissing?.(key, locale);
@@ -89,6 +102,21 @@ export function createI18n(options: CreateI18nOptions): I18n {
       return key;
     }
     return formatMessage(template, params);
+  };
+
+  const t = (key: string, params?: Record<string, string | number>): string => {
+    const count = typeof params?.count === "number"
+      ? params.count
+      : typeof params?.n === "number"
+        ? params.n
+        : undefined;
+    if (count !== undefined) {
+      const categoryKey = pluralKey(key, locale, count);
+      if (lookup(categoryKey) !== undefined) return translate(categoryKey, params);
+      const otherKey = `${key}.other`;
+      if (lookup(otherKey) !== undefined) return translate(otherKey, params);
+    }
+    return translate(key, params);
   };
 
   return {
@@ -100,7 +128,7 @@ export function createI18n(options: CreateI18nOptions): I18n {
       const categoryKey = pluralKey(key, locale, count);
       const otherKey = `${key}.other`;
       const selected = lookup(categoryKey) !== undefined ? categoryKey : lookup(otherKey) !== undefined ? otherKey : key;
-      return t(selected, { ...params, count });
+      return translate(selected, { ...params, count });
     },
   };
 }
