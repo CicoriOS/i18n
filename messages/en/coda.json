@@ -4230,5 +4230,10 @@
   "coda.usage.chorus.suspended": "suspended",
   "coda.usage.chorus.paused": "service paused",
   "coda.usage.chorus.unavailable": "currently unavailable",
-  "coda.usage.chorus.recharge": "recharge required"
+  "coda.usage.chorus.recharge": "recharge required",
+  "coda.duration.ms": "ms",
+  "coda.duration.s": "s",
+  "coda.duration.m": "m",
+  "coda.duration.h": "h",
+  "coda.duration.d": "d"
 }

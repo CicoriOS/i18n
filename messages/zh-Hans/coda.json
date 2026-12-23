@@ -4230,5 +4230,10 @@
   "coda.usage.chorus.suspended": "已暂停",
   "coda.usage.chorus.paused": "服务暂停",
   "coda.usage.chorus.unavailable": "暂不可用",
-  "coda.usage.chorus.recharge": "需要充值"
+  "coda.usage.chorus.recharge": "需要充值",
+  "coda.duration.ms": "毫秒",
+  "coda.duration.s": "秒",
+  "coda.duration.m": "分",
+  "coda.duration.h": "小时",
+  "coda.duration.d": "天"
 }
