@@ -1,4 +1,8 @@
 {
+  "coda.audio.unsupported": "Geçerli model veya API ses girişini desteklemiyor. Sesi destekleyen bir Responses modeli seçin.",
+  "coda.audio.invalid": "Ses eksik, bozuk veya desteklenmeyen bir biçimde. Eksiksiz bir Ogg Opus dosyası sağlayın.",
+  "coda.audio.limit": "Ses içeren istek boyut sınırını aşıyor. Ekleri azaltın veya konuşma geçmişini kısaltın.",
+  "coda.audio.local": "Yalnızca eksiksiz yerel ses dosyaları desteklenir. URL veya aralık seçici kullanılamaz.",
   "coda.language.label": "Arayüz dili",
   "coda.language.description": "Konuşma içeriğini değiştirmeden arayüz dilini seçin.",
   "coda.language.system": "Sistem varsayılanı",

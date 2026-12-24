@@ -1,4 +1,8 @@
 {
+  "coda.audio.unsupported": "目前嘅模型或介面唔支援音訊輸入。請選擇支援音訊嘅 Responses 模型。",
+  "coda.audio.invalid": "音訊遺失、損壞或者格式唔受支援。請提供完整嘅 Ogg Opus 檔案。",
+  "coda.audio.limit": "包含音訊嘅請求超出大小限制。請減少附件或者縮短對話記錄。",
+  "coda.audio.local": "只支援讀取完整嘅本機音訊檔案，唔支援網址或範圍選擇器。",
   "coda.language.label": "介面語言",
   "coda.language.description": "選擇介面語言，唔會改變對話內容。",
   "coda.language.system": "系統預設",

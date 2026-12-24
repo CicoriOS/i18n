@@ -1,4 +1,8 @@
 {
+  "coda.audio.unsupported": "The current model or API does not support audio input. Choose a Responses model that accepts audio.",
+  "coda.audio.invalid": "Audio is missing, damaged or unsupported. Provide a complete Ogg Opus file.",
+  "coda.audio.limit": "The request with audio exceeds the size limit. Remove attachments or shorten the conversation history.",
+  "coda.audio.local": "Only complete local audio files are supported, not URLs or range selectors.",
   "coda.language.label": "Interface language",
   "coda.language.description": "Choose the interface language without changing conversation content.",
   "coda.language.system": "System default",

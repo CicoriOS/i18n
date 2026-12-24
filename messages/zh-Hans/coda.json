@@ -1,4 +1,8 @@
 {
+  "coda.audio.unsupported": "当前模型或接口不支持音频输入。请选择支持音频的 Responses 模型。",
+  "coda.audio.invalid": "音频缺失、损坏或格式不支持。请提供完整的 Ogg Opus 文件。",
+  "coda.audio.limit": "含音频的请求超过大小限制。请减少附件或缩短对话历史。",
+  "coda.audio.local": "仅支持读取完整的本地音频文件，不支持网址或范围选择器。",
   "coda.language.label": "界面语言",
   "coda.language.description": "选择界面语言，不改变对话内容。",
   "coda.language.system": "跟随系统",

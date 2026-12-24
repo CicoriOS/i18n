@@ -1,4 +1,8 @@
 {
+  "coda.audio.unsupported": "Joriy model yoki API audio kiritishni qoʻllab-quvvatlamaydi. Audioni qabul qiladigan Responses modelini tanlang.",
+  "coda.audio.invalid": "Audio yoʻq, buzilgan yoki formati qoʻllab-quvvatlanmaydi. Toʻliq Ogg Opus faylini taqdim eting.",
+  "coda.audio.limit": "Audioli soʻrov hajm chegarasidan oshdi. Ilovalarni kamaytiring yoki suhbat tarixini qisqartiring.",
+  "coda.audio.local": "Faqat toʻliq mahalliy audiofayllar qoʻllab-quvvatlanadi. URL yoki diapazon tanlagichlaridan foydalanib boʻlmaydi.",
   "coda.language.label": "Interfeys tili",
   "coda.language.description": "Suhbat mazmunini oʻzgartirmasdan interfeys tilini tanlang.",
   "coda.language.system": "Tizimning standart tili",
