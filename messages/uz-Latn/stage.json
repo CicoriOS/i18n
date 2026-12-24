@@ -236,6 +236,7 @@
   "error.priceUnavailable": "Administrator bu element uchun narx belgilamagan. Toʻlov olinmadi.",
   "error.priceChanged": "Narx oʻzgardi. Yangi narx taklifini oling.",
   "error.archiveUnavailable": "Resurslar omboridan vaqtincha foydalanib boʻlmaydi.",
+  "error.verifyUnavailable": "Audio yuklandi. Hozircha tekshirib boʻlmaydi. Qayta urinishda faylni yana yuklash shart emas.",
   "error.writeBusy": "Bu loyihada vazifa bajarilmoqda. Qayta urinishdan oldin sahifani yangilang.",
   "error.headChanged": "Loyiha yangilandi. Sahifani yangilang va kerakli obyektni qayta tanlang.",
   "error.objectUnavailable": "Tanlov endi yaroqsiz. Qayta tanlang.",

@@ -236,6 +236,7 @@
   "error.priceUnavailable": "Yönetici bu öğe için henüz bir fiyat belirlememiş; ücret alınmadı.",
   "error.priceChanged": "Fiyat değişti. Yeni bir fiyat teklifi alın.",
   "error.archiveUnavailable": "Varlık depolama alanı geçici olarak kullanılamıyor.",
+  "error.verifyUnavailable": "Ses yüklendi. Doğrulama geçici olarak kullanılamıyor. Yeniden denediğinizde dosya tekrar yüklenmez.",
   "error.writeBusy": "Bu projede bir görev çalışıyor. Tekrar denemeden önce yenileyin.",
   "error.headChanged": "Proje güncellendi. Yenileyin ve hedefi tekrar seçin.",
   "error.objectUnavailable": "Seçim artık geçerli değil. Tekrar seçin.",
