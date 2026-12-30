@@ -1,5 +1,11 @@
 {
   "common.action.cancel": "取消",
+  "common.inference.backpressure": "{service} 服務暫時繁忙。未能確認請求有冇執行，已停止自動重試。",
+  "common.inference.empty": "{service} 暫時未能傳回有效內容，已停止自動重試。",
+  "common.inference.unknown": "未能確認請求有冇執行，已停止自動重試。",
+  "common.inference.gap": "部分回覆無法還原。未能確認請求有冇執行，已停止自動重試。",
+  "common.inference.blocked": "內容未通過審核，今輪已停止。請修改輸入內容後再提交。",
+  "common.inference.unavailable": "暫時未能完成內容審核，今輪已停止。系統唔會自動重試。",
   "common.action.confirm": "確認",
   "common.action.close": "關閉",
   "common.action.retry": "重試",

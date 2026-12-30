@@ -1,5 +1,11 @@
 {
   "common.action.cancel": "取消",
+  "common.inference.backpressure": "{service} 服务暂时拥塞。请求执行状态未知，已停止自动重试。",
+  "common.inference.empty": "{service} 暂时未能返回有效内容，已停止自动重试。",
+  "common.inference.unknown": "请求执行状态未知，已停止自动重试。",
+  "common.inference.gap": "部分回复无法恢复。请求执行状态未知，已停止自动重试。",
+  "common.inference.blocked": "内容审核未通过，本轮已停止。请修改输入后再提交。",
+  "common.inference.unavailable": "暂时无法完成内容审核，本轮已停止。系统不会自动重试。",
   "common.action.confirm": "确认",
   "common.action.close": "关闭",
   "common.action.retry": "重试",

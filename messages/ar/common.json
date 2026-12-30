@@ -1,5 +1,11 @@
 {
   "common.action.cancel": "إلغاء",
+  "common.inference.backpressure": "خدمة {service} تحت ضغط مؤقت. حالة تنفيذ الطلب غير معروفة. توقفت إعادة المحاولة تلقائيًا.",
+  "common.inference.empty": "تعذّر على {service} تقديم رد صالح. توقفت إعادة المحاولة تلقائيًا.",
+  "common.inference.unknown": "حالة تنفيذ الطلب غير معروفة. توقفت إعادة المحاولة تلقائيًا.",
+  "common.inference.gap": "تعذّرت استعادة جزء من الرد. حالة تنفيذ الطلب غير معروفة. توقفت إعادة المحاولة تلقائيًا.",
+  "common.inference.blocked": "لم يجتز المحتوى المراجعة. توقفت هذه الجولة. عدّل رسالتك قبل إرسالها مجددًا.",
+  "common.inference.unavailable": "مراجعة المحتوى غير متاحة مؤقتًا. توقفت هذه الجولة ولن تُعاد المحاولة تلقائيًا.",
   "common.action.confirm": "تأكيد",
   "common.action.close": "إغلاق",
   "common.action.retry": "إعادة المحاولة",

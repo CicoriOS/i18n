@@ -1,5 +1,11 @@
 {
   "common.action.cancel": "İptal",
+  "common.inference.backpressure": "{service} geçici olarak aşırı yüklü. İsteğin yürütülme durumu bilinmiyor. Otomatik yeniden denemeler durduruldu.",
+  "common.inference.empty": "{service} geçerli bir yanıt döndüremedi. Otomatik yeniden denemeler durduruldu.",
+  "common.inference.unknown": "İsteğin yürütülme durumu bilinmiyor. Otomatik yeniden denemeler durduruldu.",
+  "common.inference.gap": "Yanıtın bir bölümü kurtarılamadı. İsteğin yürütülme durumu bilinmiyor. Otomatik yeniden denemeler durduruldu.",
+  "common.inference.blocked": "İçerik denetimden geçmedi. Bu tur durduruldu. Yeniden göndermeden önce mesajınızı düzenleyin.",
+  "common.inference.unavailable": "İçerik denetimi geçici olarak kullanılamıyor. Bu tur durduruldu ve otomatik olarak yeniden denenmeyecek.",
   "common.action.confirm": "Onayla",
   "common.action.close": "Kapat",
   "common.action.retry": "Yeniden dene",

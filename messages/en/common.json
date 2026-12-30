@@ -1,5 +1,11 @@
 {
   "common.action.cancel": "Cancel",
+  "common.inference.backpressure": "{service} is temporarily overloaded. The request’s execution status is unknown. Automatic retries have stopped.",
+  "common.inference.empty": "{service} could not return a usable response. Automatic retries have stopped.",
+  "common.inference.unknown": "The request’s execution status is unknown. Automatic retries have stopped.",
+  "common.inference.gap": "Part of the response could not be recovered. The request’s execution status is unknown. Automatic retries have stopped.",
+  "common.inference.blocked": "Content moderation stopped this turn. Edit your input before submitting again.",
+  "common.inference.unavailable": "Content moderation is temporarily unavailable. This turn stopped and will not be retried automatically.",
   "common.action.confirm": "Confirm",
   "common.action.close": "Close",
   "common.action.retry": "Retry",

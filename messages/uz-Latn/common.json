@@ -1,5 +1,11 @@
 {
   "common.action.cancel": "Bekor qilish",
+  "common.inference.backpressure": "{service} xizmati vaqtincha band. Soʻrovning bajarilish holati nomaʼlum. Avtomatik qayta urinishlar toʻxtatildi.",
+  "common.inference.empty": "{service} mazmunli javob qaytara olmadi. Avtomatik qayta urinishlar toʻxtatildi.",
+  "common.inference.unknown": "Soʻrovning bajarilish holati nomaʼlum. Avtomatik qayta urinishlar toʻxtatildi.",
+  "common.inference.gap": "Javobning bir qismini tiklab boʻlmadi. Soʻrovning bajarilish holati nomaʼlum. Avtomatik qayta urinishlar toʻxtatildi.",
+  "common.inference.blocked": "Kontent tekshiruvdan oʻtmadi. Jarayon toʻxtatildi. Xabarni qayta yuborishdan oldin tahrirlang.",
+  "common.inference.unavailable": "Hozir kontentni tekshirib boʻlmaydi. Jarayon toʻxtatildi. Avtomatik qayta urinilmaydi.",
   "common.action.confirm": "Tasdiqlash",
   "common.action.close": "Yopish",
   "common.action.retry": "Qayta urinish",

@@ -1,5 +1,11 @@
 {
   "common.action.cancel": "取消",
+  "common.inference.backpressure": "{service} 服務暫時壅塞。要求的執行狀態不明，已停止自動重試。",
+  "common.inference.empty": "{service} 暫時無法傳回有效內容，已停止自動重試。",
+  "common.inference.unknown": "要求的執行狀態不明，已停止自動重試。",
+  "common.inference.gap": "部分回覆無法還原。要求的執行狀態不明，已停止自動重試。",
+  "common.inference.blocked": "內容未通過審核，本輪已停止。請修改輸入內容後再送出。",
+  "common.inference.unavailable": "暫時無法完成內容審核，本輪已停止。系統不會自動重試。",
   "common.action.confirm": "確認",
   "common.action.close": "關閉",
   "common.action.retry": "重試",
