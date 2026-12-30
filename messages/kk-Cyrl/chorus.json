@@ -1,4 +1,6 @@
 {
+  "chorus.api.retest": "Кідірісті қайта өлшеу",
+  "chorus.api.import": "Кілт пен таңдалған мекенжайды {app} қолданбасына импорттау",
   "chorus.stage.newProject": "Жаңа жоба",
   "chorus.stage.music": "Музыка",
   "chorus.stage.untitled": "Атаусыз жоба",

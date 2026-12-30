@@ -1,4 +1,6 @@
 {
+  "chorus.api.retest": "Измерить задержку ещё раз",
+  "chorus.api.import": "Импортировать ключ и выбранный адрес в {app}",
   "chorus.stage.newProject": "Новый проект",
   "chorus.stage.music": "Музыка",
   "chorus.stage.untitled": "Проект без названия",

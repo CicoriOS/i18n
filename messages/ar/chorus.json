@@ -1,4 +1,6 @@
 {
+  "chorus.api.retest": "إعادة قياس زمن الاستجابة",
+  "chorus.api.import": "استيراد المفتاح والعنوان المحدد إلى {app}",
   "chorus.stage.newProject": "مشروع جديد",
   "chorus.stage.music": "الموسيقى",
   "chorus.stage.untitled": "مشروع بلا عنوان",

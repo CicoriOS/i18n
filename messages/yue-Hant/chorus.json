@@ -1,4 +1,6 @@
 {
+  "chorus.api.retest": "重新測速",
+  "chorus.api.import": "一鍵將金鑰同揀好嘅地址匯入 {app}",
   "chorus.stage.newProject": "新增項目",
   "chorus.stage.music": "音樂",
   "chorus.stage.untitled": "未命名項目",

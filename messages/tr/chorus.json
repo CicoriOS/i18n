@@ -1,4 +1,6 @@
 {
+  "chorus.api.retest": "Gecikmeyi yeniden ölç",
+  "chorus.api.import": "Anahtarı ve seçilen adresi {app} uygulamasına aktar",
   "chorus.stage.newProject": "Yeni proje",
   "chorus.stage.music": "Müzik",
   "chorus.stage.untitled": "Adsız proje",

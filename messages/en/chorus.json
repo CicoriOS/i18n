@@ -1,4 +1,6 @@
 {
+  "chorus.api.retest": "Test latency again",
+  "chorus.api.import": "Import this key and endpoint into {app}",
   "chorus.stage.newProject": "New project",
   "chorus.stage.music": "Music",
   "chorus.stage.untitled": "Untitled project",

@@ -1,4 +1,6 @@
 {
+  "chorus.api.retest": "Kechikishni qayta oʻlchash",
+  "chorus.api.import": "Kalit va tanlangan manzilni {app} ilovasiga import qilish",
   "chorus.stage.newProject": "Yangi loyiha",
   "chorus.stage.music": "Musiqa",
   "chorus.stage.untitled": "Nomsiz loyiha",
